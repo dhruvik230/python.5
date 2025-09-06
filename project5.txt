@@ -1,0 +1,134 @@
+class Employee:
+    def __init__(self,emp_id,name,age,salary):
+        self.emp_id = emp_id
+        self.name = name
+        self.age = age
+        self.salary = salary
+    def getData(self):
+        print(f"Employee ID: {self.emp_id}||Name: {self.name}||Age: {self.age}||Salary: {self.salary}")           
+
+class Manager(Employee):
+    def __init__(self,emp_id,name,age,salary,department):
+        super().__init__(emp_id,name,age,salary)
+        self.department = department
+    def getData(self):
+        print(f"Employee ID: {self.emp_id}||Name: {self.name}||Age: {self.age}||Salary: {self.salary}||Department:{self.department}")           
+
+
+class Developer(Employee):
+    def __init__(self,emp_id,name,age,salary,programming_language):
+        super().__init__(emp_id,name,age,salary)
+        self.programming_language = programming_language
+    def getData(self):
+        print(f"Employee ID: {self.emp_id}||Name: {self.name}||Age: {self.age}||Salary: {self.salary}||prgramming language:{self.programming_language}")           
+
+        
+emp = []
+man = []
+dev = []
+
+while True:
+    
+    print("---Python OOP Project : Employee Management System---\n")
+    
+    print("1. Create a Employee  ")
+    print("2. Create an Manager  ")
+    print("3. Create an Developer  ")
+    print("4. Show Details")
+    print("5. Compare Salaries")
+    print("6. Exit \n")
+
+    choice = int(input("---Choose an Operation:---\n"))
+    
+    if choice == 1:
+        name = input("Enter Name :")
+        age = int(input("Enter Age: "))
+        emp_id = input("Enter Employee ID:")
+        salary = int(input("Enter Salary:"))
+        print(f"Person created With name:", name ,"," "age: ", age,"," , "ID : ", emp_id , "and" , "Salary : ", salary)
+        em = Employee(emp_id,name,age,salary)
+        emp.append(em)
+
+    elif choice ==2:
+        name = input("Enter Name :")
+        age = int(input("Enter Age: "))
+        emp_id = input("Enter Employee ID:")
+        salary = int(input("Enter Salary:"))
+        department = input("Enter Departtment:")
+        print(f"Person created With name:",name , ","  "age:" , age ,",", "ID : " , emp_id ,",","Salary : ", salary ,"and","Department:", department )
+        ma = Manager(emp_id,name,age,salary,department)
+        man.append(ma)
+    elif choice ==3:
+        name = input("Enter Name :")
+        age = int(input("Enter Age: "))
+        emp_id = input("Enter Employee ID:")
+        salary = int(input("Enter Salary:"))
+        programming_language = input("Enter Programming Language:")
+        print(f"Person created With name:", name ,"," "age:", age ,",","ID : ", emp_id ,",","Salary : ", salary ,"and","Programming Language:", programming_language)
+        de = Developer(emp_id,name,age,salary,programming_language)
+        dev.append(de)
+        
+    elif choice==4:
+        print("1. Employee")
+        print("2. Manager")
+        print("3.Developer\n")
+        choice = int(input("Chose Details To show:\n"))
+        
+        if choice==1:
+            for em in emp:
+                em.getData()
+        elif choice==2:
+            for ma in man:
+                ma.getData()
+        elif choice==3:
+            for de in dev:
+                de.getData()
+    elif choice == 5:
+       
+        all_employees = emp + man + dev
+        emp1 = emp2 = None
+
+        id1 = input("Enter Employee ID 1: ")
+        id2 = input("Enter Employee ID 2: ")
+        print("comparing salaries")
+
+        for e in all_employees:
+            if e.emp_id == id1:
+                emp1 = e
+            elif e.emp_id == id2:
+                emp2 = e
+
+        if emp1 and emp2:
+            if emp1.salary > emp2.salary:
+                print(f"{emp1.name} has higher salary ({emp1.salary}) than {emp2.name} ({emp2.salary})")
+            elif emp2.salary > emp1.salary:
+                print(f"{emp2.name} has higher salary ({emp2.salary}) than {emp1.name} ({emp1.salary})")
+               
+    elif choice==6:
+        print("exit")
+        break
+    else:
+        print("programme is completed")
+        
+                   
+                
+
+        
+               
+
+        
+        
+      
+
+    
+            
+            
+            
+            
+            
+        
+        
+    
+        
+    
+    
